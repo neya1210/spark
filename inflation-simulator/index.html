@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inflation Growth Simulator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+
+  <div class="layout-wrapper">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar glass-panel">
+      <div class="brand">
+        <h2>EcoSim</h2>
+        <p style="color: var(--text-secondary); font-size: 0.8rem; margin-top: 5px;">Indian Economy Sandbox</p>
+      </div>
+      <nav class="nav-menu">
+        <a href="index.html" class="nav-link active">Personal Wealth</a>
+        <a href="macro.html" class="nav-link">Macro Economy</a>
+      </nav>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="container">
+      <header class="app-header">
+        <h1>Wealth & Inflation <span>Simulator</span></h1>
+        <p>Simulate the future value of your investments against the depreciation of inflation over time.</p>
+      </header>
+
+      <main class="dashboard">
+        <section class="controls glass-panel">
+          <h2>Parameters</h2>
+
+          <div class="input-group">
+            <label for="currentSavings">Initial Savings (₹) <span class="tooltip-icon"
+                data-tooltip="The total amount of cash or savings you currently have available to invest.">?</span></label>
+            <input type="number" id="currentSavings" value="10000" min="0" step="1000">
+          </div>
+
+          <div class="input-group">
+            <label for="monthlyInvestment">Monthly Investment (₹) <span class="tooltip-icon"
+                data-tooltip="The amount of money you plan to add to your investments every single month.">?</span></label>
+            <input type="number" id="monthlyInvestment" value="500" min="0" step="50">
+          </div>
+
+          <div class="input-group">
+            <label for="expectedReturn">Expected Return (%) <span class="tooltip-icon"
+                data-tooltip="The average annual return you expect from your investments (e.g., 7-10% for index funds).">?</span></label>
+            <div class="slider-container">
+              <input type="range" id="expectedReturn" min="0" max="20" step="0.5" value="7">
+              <span class="value-display" id="expectedReturnDisplay">7.0%</span>
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label for="inflationRate">Annual Inflation Rate (%) <span class="tooltip-icon"
+                data-tooltip="The expected average rate at which the cost of living increases every year, eroding your purchasing power.">?</span></label>
+            <div class="slider-container">
+              <input type="range" id="inflationRate" min="0" max="15" step="0.5" value="3.5">
+              <span class="value-display" id="inflationRateDisplay">3.5%</span>
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label for="timeHorizon">Time Horizon (Years) <span class="tooltip-icon"
+                data-tooltip="The total number of years you plan to keep your money invested before withdrawing.">?</span></label>
+            <div class="slider-container">
+              <input type="range" id="timeHorizon" min="1" max="50" step="1" value="20">
+              <span class="value-display" id="timeHorizonDisplay">20 years</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="results">
+          <div class="metrics">
+            <div class="metric-card glass-panel highlight-nominal">
+              <h3>Nominal Value</h3>
+              <p class="metric-value" id="nominalValueDisplay">₹0</p>
+              <p class="metric-sub">Without inflation adjustment</p>
+            </div>
+            <div class="metric-card glass-panel highlight-real">
+              <h3>Real Purchasing Power</h3>
+              <p class="metric-value" id="realValueDisplay">₹0</p>
+              <p class="metric-sub">Inflation-adjusted value</p>
+            </div>
+          </div>
+
+          <div class="chart-container glass-panel">
+            <canvas id="growthChart"></canvas>
+          </div>
+
+          <div class="cpi-section glass-panel" style="margin-top: 2rem;">
+            <h3>Everyday Index Costs (CPI Basket)</h3>
+            <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 1rem;">See how inflation over
+              your <strong id="cpiYearsDisplay">20</strong> year time horizon will impact the Consumer Price Index (Base
+              2012=100) for common household categories.</p>
+
+            <div class="search-container">
+              <input type="text" id="cpiSearch" placeholder="Search categories (e.g., Food, Housing)...">
+            </div>
+
+            <!-- Empty grid to be populated by app.js -->
+            <div class="cpi-grid" id="cpiContainer"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>
